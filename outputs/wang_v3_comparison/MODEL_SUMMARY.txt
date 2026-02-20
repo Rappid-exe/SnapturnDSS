@@ -1,0 +1,27 @@
+WANG METHOD V3 - THREE MODEL COMPARISON
+============================================================
+
+Dataset: 14,012 flights (15-180 min)
+Features: 11
+Train: 11,209, Test: 2,803
+
+MODEL PERFORMANCE
+------------------------------------------------------------
+Model                        R²       RMSE        MAE
+Random Forest            0.5210      22.34      15.70
+Gradient Boosting        0.4999      22.82      16.15
+Linear Regression        0.2954      27.09      20.50
+
+FEATURE IMPORTANCE (Random Forest)
+------------------------------------------------------------
+  is_wide_body               28.0%
+  origin_freq                24.8%
+  hour                        9.9%
+  month                       8.3%
+  is_peak_hour                6.5%
+  wind_dir_deg                6.4%
+  arrival_rate_60min          5.3%
+  day_of_week                 5.2%
+  hourly_traffic              5.0%
+  is_weekend                  0.6%
+  dest_freq                   0.0%

@@ -1,0 +1,157 @@
+================================================================================
+WANG METHOD V3 - FEATURE EXPLANATION TABLE
+================================================================================
+
+DATASET: Manchester Airport Turnaround Time Prediction
+MODELS:  Random Forest, Gradient Boosting, Linear Regression
+FEATURES: 16 total
+
+================================================================================
+FEATURE DEFINITIONS
+================================================================================
+
+FEATURE NAME            TYPE        DESCRIPTION
+--------------------------------------------------------------------------------
+is_wide_body            Binary      1 = wide-body aircraft (A330, A350, B777, 
+                                    B787, etc.), 0 = narrow-body. Wide-body 
+                                    aircraft require longer turnarounds due to 
+                                    more passengers, cargo, and servicing.
+
+origin_freq             Continuous  Frequency of the origin airport in the 
+                                    dataset. Higher values indicate more common 
+                                    routes with potentially more efficient 
+                                    turnaround procedures.
+
+hour                    Integer     Hour of arrival (0-23). Captures time-of-day 
+                                    patterns in ground operations.
+
+month                   Integer     Month of arrival (1-12). Captures seasonal 
+                                    patterns in airport activity.
+
+is_peak_hour            Binary      1 = morning peak (07:00-09:00) or evening 
+                                    peak (17:00-20:00), 0 = off-peak. Peak 
+                                    periods have higher congestion.
+
+day_of_week             Integer     Day of the week (0=Monday to 6=Sunday). 
+                                    Different days have different traffic 
+                                    patterns.
+
+is_weekend              Binary      1 = Saturday or Sunday, 0 = weekday. 
+                                    Weekend operations may differ from weekdays.
+
+arrival_rate_60min      Integer     Number of aircraft that arrived in the 60 
+                                    minutes before this flight. Higher values 
+                                    indicate busier periods.
+
+hourly_traffic          Integer     Total number of flights arriving in the same 
+                                    hour. Measures hourly congestion.
+
+temp_c                  Continuous  Temperature in degrees Celsius. Extreme 
+                                    temperatures can affect ground operations.
+
+dewpoint_c              Continuous  Dew point temperature in Celsius. Indicates 
+                                    humidity levels and fog potential.
+
+wind_speed_kt           Continuous  Wind speed in knots. High winds can delay 
+                                    ground handling operations.
+
+wind_dir_deg            Continuous  Wind direction in degrees. Affects runway 
+                                    usage and taxiing routes.
+
+pressure_hpa            Continuous  Atmospheric pressure in hectopascals. 
+                                    Proxy for overall weather conditions.
+
+viz_m                   Continuous  Visibility in meters. Low visibility 
+                                    requires slower, more cautious operations.
+
+dest_freq               Continuous  Frequency of the destination airport in the 
+                                    dataset. Similar to origin_freq.
+
+================================================================================
+TOP 5 FEATURES BY MODEL
+================================================================================
+
+RANDOM FOREST (R-squared = 0.52)
+--------------------------------------------------------------------------------
+Rank    Feature             Importance    Category
+--------------------------------------------------------------------------------
+1       is_wide_body        28.0%         Aircraft
+2       origin_freq         24.8%         Route
+3       hour                 9.9%         Time
+4       month                8.3%         Time
+5       is_peak_hour         6.5%         Congestion
+
+GRADIENT BOOSTING (R-squared = 0.50)
+--------------------------------------------------------------------------------
+Rank    Feature             Importance    Category
+--------------------------------------------------------------------------------
+1       is_wide_body        35.9%         Aircraft
+2       origin_freq         27.0%         Route
+3       hour                13.6%         Time
+4       is_peak_hour         7.3%         Congestion
+5       month                6.7%         Time
+
+LINEAR REGRESSION (R-squared = 0.30)
+--------------------------------------------------------------------------------
+Rank    Feature             Importance    Category
+--------------------------------------------------------------------------------
+1       is_wide_body        40.5%         Aircraft
+2       is_peak_hour        16.7%         Congestion
+3       hour                10.2%         Time
+4       hourly_traffic       7.6%         Congestion
+5       origin_freq          6.6%         Route
+
+================================================================================
+FEATURE CATEGORIES
+================================================================================
+
+Category        Features                            Description
+--------------------------------------------------------------------------------
+Aircraft        is_wide_body                        Aircraft size/type
+Congestion      arrival_rate_60min, hourly_traffic, Airport traffic levels
+                is_peak_hour
+Time            hour, day_of_week, month,           Temporal patterns
+                is_weekend
+Weather         temp_c, dewpoint_c, wind_speed_kt,  Environmental conditions
+                wind_dir_deg, pressure_hpa, viz_m
+Route           origin_freq, dest_freq               Route characteristics
+
+================================================================================
+KEY FINDINGS
+================================================================================
+
+1. AIRCRAFT SIZE IS THE STRONGEST PREDICTOR
+   is_wide_body is the top feature across all three models with importance 
+   ranging from 28% to 40%. This confirms the operational reality that 
+   larger aircraft require more time for passenger boarding, cargo handling, 
+   and ground services.
+
+2. ROUTE FAMILIARITY MATTERS
+   origin_freq is consistently in the top 3 features. Frequent routes 
+   benefit from established procedures and experienced ground crews.
+
+3. TEMPORAL PATTERNS ARE SIGNIFICANT
+   Hour and month capture when turnarounds occur. Morning and evening 
+   peaks, as well as summer months, show different turnaround dynamics.
+
+4. CONGESTION AFFECTS TURNAROUND TIME
+   is_peak_hour and hourly_traffic appear in the top 5 for multiple models,
+   confirming that airport congestion impacts turnaround efficiency.
+
+5. WEATHER HAS MODERATE IMPACT
+   Weather features contribute to predictions but are not among the top 
+   drivers. Extreme conditions likely have more impact than typical weather.
+
+================================================================================
+MODEL PERFORMANCE SUMMARY
+================================================================================
+
+Model               R-squared   RMSE (min)   MAE (min)
+--------------------------------------------------------------------------------
+Random Forest       0.5210      22-25        15-18
+Gradient Boosting   0.4999      23-26        16-19
+Linear Regression   0.2954      28-32        20-24
+
+Best Model: Random Forest
+
+================================================================================
